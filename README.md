@@ -71,10 +71,13 @@ docker compose down
 
 ## Release & deploy
 
-> Before merging Pull Request to the main branch, make sure to bump the project version in the `package.json` file, line
-> `3`.
->
-> Then it is a good practice to run `npm install` inside a docker container to update the `package-lock.json` file.
+> Title every pull request as a [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/), such as
+> `feat: Add the results export`, `fix(auth): Reject expired tokens` or `feat!: Drop the v1 endpoints`, and do not edit
+> `version` in `package.json`. The `version` check sets it on the pull request, one step above `main`: `feat` raises the
+> minor version, a `!` before the colon the major version, and every other type (`build`, `chore`, `ci`, `docs`, `fix`,
+> `perf`, `refactor`, `revert`, `style`, `test`) the patch version. Any other title fails the check. The check commits
+> to the pull request branch, and after every merge to `main` it merges `main` into the other open pull requests, so
+> pull before you push. Pull requests are squash-merged under their title, one feature per commit.
 
 The production image is built from the `production` target. The bot keeps its data in `/app/src/logs`, so mount a
 persistent directory there:
