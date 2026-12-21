@@ -23,7 +23,7 @@
     "expr-eval-fork": "^3.0.3",
     "node-schedule": "^2.1.2",
     "pagination.djs": "^4.0.18",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   },
   "allowScripts": {
